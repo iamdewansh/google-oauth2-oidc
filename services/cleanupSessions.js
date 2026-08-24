@@ -48,3 +48,4 @@ async function cleanupExpiredSessions(redisClient) {
 	} while (cursor !== '0');
 }
 
+export { cleanupExpiredSessions };
