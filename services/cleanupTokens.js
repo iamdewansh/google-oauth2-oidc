@@ -6,3 +6,4 @@ async function cleanupInvalidTokens() {
 	);
 	return result;
 }
+export { cleanupInvalidTokens };
