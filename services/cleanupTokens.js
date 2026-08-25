@@ -1,3 +1,4 @@
+import { pool } from '../database/psqlConnect.js';
 
 async function cleanupInvalidTokens() {
 	const result = await pool.query(
