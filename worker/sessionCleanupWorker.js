@@ -1,0 +1,18 @@
+const redisSessionCleanupJob = new CronJob(
+	'0 2 * * *', // Run every day at 2:00 AM
+	async () => {
+		console.log('Session cleanup started', new Date().toLocaleString());
+
+		try {
+			if (!redisClient.isOpen) {
+				await redisClient.connect();
+			}
+			await cleanupExpiredSessions(redisClient);
+			console.log('Session cleanup completed');
+		} catch (err) {
+			console.log('Redis session cleanup error');
+		}
+	},
+	null,
+	true,
+);
