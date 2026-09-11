@@ -1,3 +1,8 @@
+import { CronJob } from 'cron';
+import { cleanupExpiredSessions } from '../services/cleanupSessions.js';
+import { redisClient } from '../database/redisConnect.js';
+import { cleanupInvalidTokens } from '../services/cleanupTokens.js';
+
 const redisSessionCleanupJob = new CronJob(
 	'0 2 * * *', // Run every day at 2:00 AM
 	async () => {
